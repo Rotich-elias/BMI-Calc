@@ -4,6 +4,6 @@ services:
     container_name: homelab-bmi-web
     restart: unless-stopped
     ports:
-      - "127.0.0.1:18081:80"
+      - "0.0.0.0:18081:80"
     volumes:
       - ./:/usr/share/nginx/html:ro
