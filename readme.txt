@@ -38,3 +38,20 @@ shows the health category on a scale, and can email the result using EmailJS.
 ## How to Run
 Open `index.html` in a web browser, or serve the folder with any static server,
 for example: `python3 -m http.server 8000`
+
+## Deploying / CDN cache busting
+Production sits behind Cloudflare, which caches `styles.css` and `script.js`
+for 4 hours (`cache-control: max-age=14400`). A plain `git pull` deploy can
+therefore leave visitors with an old version of those files while the new
+`index.html` is already live.
+
+The stylesheet and script are referenced with a version query string in
+`index.html`:
+
+- `styles.css?v=2`
+- `script.js?v=2`
+
+Bump that `?v=` number in **both** places whenever you change either file.
+The changed URL is a cache miss, so Cloudflare fetches the fresh file. If you
+need an immediate fix for an already-broken deploy, purge the Cloudflare cache
+for `bmi.teto.co.ke` as well.
